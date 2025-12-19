@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="row">
+    <div class="card">
+      <h2 style="margin-top:0">최근 포스트</h2>
+      <div class="grid">
+        {% for p in posts %}
+          <div class="card" style="margin:0">
+            {% if p.image %}
+              <img class="thumb" src="{{ p.image.url }}" alt="post image"/>
+            {% else %}
+              <div class="thumb" style="display:flex;align-items:center;justify-content:center" class="muted">No Image</div>
+            {% endif %}
+            <div style="margin-top:10px">
+              <div><strong>{{ p.title }}</strong></div>
+              <div class="muted">{{ p.author.username }} · {{ p.created_at|date:"Y-m-d H:i" }}</div>
+            </div>
+          </div>
+        {% empty %}
+          <div class="muted">아직 포스트가 없습니다.</div>
+        {% endfor %}
+      </div>
+      <div style="margin-top:12px"><a href="/web/posts/">포스트 전체 보기 →</a></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">좌석 상태 ({{ room_id }})</h2>
+      <form method="get" action="/web/" style="margin-bottom:10px">
+        <label class="muted">열람실 선택</label>
+        <select name="room_id" onchange="this.form.submit()">
+          {% for r in rooms %}
+            <option value="{{ r.room_id }}" {% if r.room_id == room_id %}selected{% endif %}>{{ r.name }} ({{ r.room_id }})</option>
+          {% endfor %}
+        </select>
+      </form>
+
+      <table>
+        <thead>
+          <tr><th>Seat</th><th>State</th><th>Last Changed</th></tr>
+        </thead>
+        <tbody>
+        {% for s in seats %}
+          <tr>
+            <td><strong>{{ s.seat_id }}</strong></td>
+            <td>
+              {% with st=s.state.state %}
+                {% if st == "EMPTY" %}<span class="pill empty">EMPTY</span>{% endif %}
+                {% if st == "OCCUPIED" %}<span class="pill occ">OCCUPIED</span>{% endif %}
+                {% if st == "SUSPECT" %}<span class="pill sus">SUSPECT</span>{% endif %}
+              {% endwith %}
+            </td>
+            <td class="muted">{{ s.state.last_changed|date:"Y-m-d H:i" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="3" class="muted">좌석 데이터가 없습니다. seed_demo를 실행하세요.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <div style="margin-top:12px"><a href="/web/seats/?room_id={{ room_id }}">좌석 전체 보기 →</a></div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card" style="max-width:520px;margin:0 auto">
+    <h2 style="margin-top:0">로그인</h2>
+    {% if form.errors %}
+      <p class="muted">아이디/비밀번호를 확인하세요.</p>
+    {% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <div style="margin-bottom:10px">
+        <label class="muted">Username</label>
+        <input type="text" name="username" autofocus required>
+      </div>
+      <div style="margin-bottom:10px">
+        <label class="muted">Password</label>
+        <input type="password" name="password" required>
+      </div>
+      <button type="submit">로그인</button>
+      <input type="hidden" name="next" value="{{ next }}">
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>도서관 자리 확인 시스템</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:#0b0f17;color:#eaeef7;}
+    a{color:#9bdcff;text-decoration:none}
+    header{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:16px 20px;background:#121a2a;position:sticky;top:0}
+    nav a{margin-right:12px}
+    .container{padding:20px;max-width:1100px;margin:0 auto}
+    .card{background:#121a2a;border:1px solid #1e2a43;border-radius:14px;padding:16px;margin-bottom:16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+    .thumb{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid #1e2a43;background:#0b0f17}
+    .pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;border:1px solid #1e2a43}
+    .empty{background:#12301c}
+    .occ{background:#3a161a}
+    .sus{background:#3a3316}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px;border-bottom:1px solid #1e2a43;text-align:left}
+    .muted{color:#9aa6bf}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .row > *{flex:1}
+    input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid #1e2a43;background:#0b0f17;color:#eaeef7}
+    button{padding:10px 14px;border-radius:10px;border:1px solid #1e2a43;background:#1a2a4a;color:#eaeef7;cursor:pointer}
+  </style>
+</head>
+<body>
+<header>
+  <div><strong>도서관 자리 확인 시스템</strong> </div>
+  <nav>
+    <a href="/web/">대시보드</a>
+    <a href="/web/posts/">포스트</a>
+    <a href="/web/seats/">좌석</a>
+    <a href="/web/upload/">업로드</a>
+    {% if user.is_authenticated %}
+      <span class="muted">| {{ user.username }}</span>
+      <form action="/accounts/logout/" method="post" style="display:inline">
+  {% csrf_token %}
+  <button type="submit" style="background:none;border:none;color:#9bdcff;cursor:pointer;padding:0">
+    로그아웃
+  </button>
+</form>
+    {% else %}
+      <a href="/accounts/login/">로그인</a>
+    {% endif %}
+  </nav>
+</header>
+<div class="container">
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>

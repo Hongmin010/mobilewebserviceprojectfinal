@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2 style="margin-top:0">포스트 목록</h2>
+    <div class="grid">
+      {% for p in posts %}
+        <div class="card" style="margin:0">
+          {% if p.image %}
+            <img class="thumb" src="{{ p.image.url }}" alt="post image"/>
+          {% else %}
+            <div class="thumb" style="display:flex;align-items:center;justify-content:center" class="muted">No Image</div>
+          {% endif %}
+          <div style="margin-top:10px">
+            <div><strong>{{ p.title }}</strong></div>
+            <div class="muted">{{ p.author.username }} · {{ p.created_at|date:"Y-m-d H:i" }}</div>
+            {% if p.content %}<div style="margin-top:6px">{{ p.content|truncatechars:80 }}</div>{% endif %}
+          </div>
+        </div>
+      {% empty %}
+        <div class="muted">아직 포스트가 없습니다. (로그인 후 업로드 가능)</div>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}

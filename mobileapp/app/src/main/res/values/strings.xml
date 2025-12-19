@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SeatStatusApp</string>
+    <string name="load">불러오기</string>
+    <string name="ready">불러오기 버튼을 누르세요.</string>
+</resources>
